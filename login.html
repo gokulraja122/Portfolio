@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-image:url("https://images.unsplash.com/photo-1498050108023-c5249f4df085");
+    background-size:cover;
+    background-position:center;
+
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:340px;
+    padding:30px;
+    background:rgba(255,255,255,0.92);
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+.input-box{
+    text-align:left;
+    margin-bottom:15px;
+}
+
+.input-box label{
+    font-size:14px;
+}
+
+.input-box input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.password-box{
+    position:relative;
+}
+
+.show{
+    position:absolute;
+    right:10px;
+    top:36px;
+    font-size:12px;
+    color:blue;
+    cursor:pointer;
+}
+
+.login-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#0077ff;
+    color:white;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-btn:hover{
+    background:#0056cc;
+}
+
+.divider{
+    margin:15px 0;
+    font-size:14px;
+    color:#555;
+}
+
+.google-btn{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    background:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.google-btn:hover{
+    background:#f2f2f2;
+}
+
+.signup{
+    margin-top:15px;
+    font-size:14px;
+}
+
+.signup a{
+    color:#0077ff;
+    text-decoration:none;
+}
+
+.message{
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>User Login</h2>
+
+<div class="input-box">
+<label>Username</label>
+<input type="text" id="username" placeholder="Enter username">
+</div>
+
+<div class="input-box password-box">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+<span class="show" onclick="togglePassword()">Show</span>
+</div>
+
+<button class="login-btn" onclick="login()">Login</button>
+
+<p class="divider">OR</p>
+
+<button class="google-btn">
+Continue with Google
+</button>
+
+<div class="signup">
+Don't have an account? <a href="#">Sign Up</a>
+</div>
+
+<p class="message" id="message"></p>
+
+</div>
+
+<script>
+
+function login(){
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+let message=document.getElementById("message");
+
+if(username=="" || password==""){
+message.innerHTML="Please enter username and password";
+message.style.color="orange";
+}
+
+else if(username=="admin" && password=="1234"){
+message.innerHTML="Login Successful";
+message.style.color="green";
+}
+
+else{
+message.innerHTML="Invalid username or password";
+message.style.color="red";
+}
+
+}
+
+function togglePassword(){
+
+let pass=document.getElementById("password");
+
+if(pass.type==="password"){
+pass.type="text";
+}
+else{
+pass.type="password";
+}
+
+}
+
+</script>
+
+</body>
+</html>
